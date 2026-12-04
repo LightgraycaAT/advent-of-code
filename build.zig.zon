@@ -1,0 +1,16 @@
+.{
+    .name = .advent_of_code,
+    .version = "0.0.0",
+    .fingerprint = 0x45f1999b2dfd6d9c,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "resource",
+        // For example...
+        //"LICENSE",
+        //"README.md",
+    },
+}

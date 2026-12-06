@@ -103,55 +103,33 @@ fn calculate(op: Operator, item: u64) u64 {
         .remove_r => item / 10,
         .appedn_r => |num| item * 10 + @as(u64, @intCast(num)),
         .octal => {
-            var temp = item;
             var result: u64 = 0;
-            var digits: usize = 0;
-            while (temp > 0) {
-                digits += 1;
-                const mod = temp % 8;
-                result = result * 10 + mod;
+            var place: u64 = 1;
+            var temp = item;
+            if (temp == 0) break :blk 0;
+
+            while (temp != 0) {
+                result += (temp % 8) * place;
+                place *= 10;
                 temp /= 8;
-            }
-            temp = result;
-            result = 0;
-            while (temp > 0) {
-                digits -= 1;
-                const mod = temp % 10;
-                result = result * 10 + mod;
-                temp /= 10;
-            }
-            while (digits > 0) {
-                digits -= 1;
-                result *= 10;
             }
             break :blk result;
         },
         .replace_all => |rep| {
-            if (item == 0 and rep.from == 0) break :blk @as(u64, @intCast(rep.to));
             var temp = item;
             var result: u64 = 0;
-            var digits: usize = 0;
-            while (temp > 0) {
-                digits += 1;
-                const mod = temp % 10;
-                if (mod == @as(u64, @intCast(rep.from))) {
-                    result = result * 10 + @as(u64, @intCast(rep.to));
-                } else {
-                    result = result * 10 + mod;
-                }
+            var place: u64 = 1;
+
+            while (temp != 0) {
+                const mod: u64 = temp % 10;
+                const d: u64 = if (mod == @as(u64, rep.from))
+                    @as(u64, rep.to)
+                else
+                    mod;
+
+                result += d * place;
                 temp /= 10;
-            }
-            temp = result;
-            result = 0;
-            while (temp > 0) {
-                digits -= 1;
-                const mod = temp % 10;
-                result = result * 10 + mod;
-                temp /= 10;
-            }
-            while (digits > 0) {
-                digits -= 1;
-                result *= 10;
+                if (temp != 0) place *= 10;
             }
             break :blk result;
         },

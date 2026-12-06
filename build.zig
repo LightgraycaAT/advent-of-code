@@ -1,5 +1,5 @@
 const puzzels = [_]Aoc{
-    .puzzel(2026, &[_]usize{ 1, 2, 3, 4, 5 }),
+    .puzzel(2026, &[_]usize{ 1, 2, 3, 4, 5, 6 }),
 };
 
 const EDITOR_DEBUG = false;

@@ -1,5 +1,5 @@
 const puzzels = [_]Aoc{
-    .puzzel(2026, &[_]usize{ 1, 2, 3, 4, 5, 6 }),
+    .puzzel(2026, &[_]usize{ 1, 2, 3, 4, 5, 6, 7 }),
 };
 
 const EDITOR_DEBUG = false;
@@ -25,10 +25,19 @@ fn process(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builti
     const comment = try gpa.print("advent of code {}-day-{}", .{ year, day });
 
     const path = b.path(relative_path);
+    const util = b.createModule(.{
+        .root_source_file = b.path("src/algorithm/root.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
     const exe_mod = b.createModule(.{
         .root_source_file = path,
         .target = target,
         .optimize = optimize,
+        .imports = &.{.{
+            .name = "utils",
+            .module = util,
+        }},
     });
 
     const exe = b.addExecutable(.{

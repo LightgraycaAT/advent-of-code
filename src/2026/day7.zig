@@ -253,7 +253,6 @@ const matrix_utils = struct {
                 std.mem.swap(f64, &rhs_y[row], &rhs_y[pr]);
             }
 
-            // 向下消元
             const pv = mat[row * nvars + col];
             for (row + 1..nrows) |r| {
                 const factor = mat[r * nvars + col] / pv;

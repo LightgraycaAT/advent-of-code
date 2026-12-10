@@ -324,8 +324,9 @@ fn solve_2_inner(gpa: std.mem.Allocator, input: *std.Io.Reader) !u64 {
     try_solve_grid_most(grid);
     //try print_grid(gpa, grid);
     // extra solve by assuming those with two cases
-    var determined: usize = 1000;
+    var determined: usize = 0;
     while (true) {
+        defer determined = 0;
         //try print_grid(gpa, grid);
         for (grid, 0..) |node, i| {
             if (node.is_determined()) continue;
@@ -377,8 +378,6 @@ fn solve_2_inner(gpa: std.mem.Allocator, input: *std.Io.Reader) !u64 {
         }
         if (determined == 0) {
             break;
-        } else {
-            determined -= 1;
         }
     }
     return calculate_print_time(grid);
